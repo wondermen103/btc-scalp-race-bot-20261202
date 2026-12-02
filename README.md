@@ -9,9 +9,9 @@ Adaptive volatility-scaled regime, extreme dip reversion, and depth-aware low-im
 ## Strategy Overview
 
 - **Depth-Aware Multi-Bar TWAP Execution**: Sizes entry and exit tranches dynamically against pool depth (`c_depth`) to minimize constant-product AMM price impact (`a / D`) while naturally meeting the 20-trade guardrail.
-- **Convex Volatility-Scaled Trend Core**: Enters cautiously (35% target weight) only on confirmed high-efficiency uptrends (EMA spread, Kaufman Efficiency Ratio, multi-bar momentum) and scales up to 80% only after establishing an unrealized profit cushion.
-- **Selective Extreme Dip Sniper**: Takes small, bounded mean-reversion entries on stretched oversold flushes with confirmed stabilizing reversal bars.
-- **Minimal-Cost DEX-Lag Micro-Timed Guardrail Pacer**: Guarantees at least 20 filled trades within any 240-bar 4-hour race window using minimal ~$101.50 tranches timed with 1-minute DEX-lag continuation, shutting off permanently once satisfied.
+- **Adaptive Early-Window Convex Core**: Evaluates opening 5-bar momentum and enters decisively (80% initial weight) when constructive, pyramiding to 100% once positive profit or trend spread confirms.
+- **Adaptive Bear Shield**: Protects capital in downtrends via volatility-scaled trailing stops, rapid 10-minute crash detection, and structural EMA(20/60) breakdown exits, re-entering only on confirmed Kaufman Efficiency Ratio trend recoveries.
+- **Minimal-Cost DEX-Lag Micro-Timed Guardrail Pacer**: Guarantees at least 20 filled trades within any 240-bar 4-hour race window using minimal ~$101.50 tranches timed with verified 1-minute Orca Whirlpool lag continuation, shutting off permanently once satisfied.
 - **Deterministic & Zero Dependencies**: Runs directly under Node 22 (`node main.ts`) with only the vendored `agent-fun/bars-replay/v1` SDK shim.
 
 ## Run it
